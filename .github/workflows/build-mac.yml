@@ -4,7 +4,7 @@
 # (repo đó chỉ chứa release; máy macOS của GitHub Actions miễn phí cho repo công khai).
 # Bộ nguồn do `launcher/tools/mac/chuan_bi_nguon.py` gom trên Windows, đưa lên release `mac-nguon`
 # bằng `launcher/tools/mac/dang_mac.py`, script đó cũng gọi workflow này. Dựng hai bản: Apple Silicon
-# (macos-14) và Intel (macos-15-intel, macos-13 đã bị GitHub ngừng), mỗi bản tự kiểm trong chính .app rồi mới đưa lên release `mac`.
+# (macos-15) và Intel (macos-15-intel); macos-13 và macos-14 đã bị GitHub ngừng (macos-14 báo "not supported" 26/11/2026), mỗi bản tự kiểm trong chính .app rồi mới đưa lên release `mac`.
 name: build-mac
 
 on:
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15-intel]
+        os: [macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/setup-python@v5
